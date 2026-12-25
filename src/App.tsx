@@ -17,7 +17,6 @@ import { OnboardingScreen } from './screens/OnboardingScreen';
 import { ProfileSettingsScreen } from './screens/ProfileSettingsScreen';
 import { ProgressRewardsScreen } from './screens/ProgressRewardsScreen';
 import { SmartNotesScreen } from './screens/SmartNotesScreen';
-import { StudyMailScreen } from './screens/StudyMailScreen';
 
 function MitronRouter() {
   const { authReady, user, screen } = useMitron();
@@ -61,8 +60,6 @@ function MitronRouter() {
         return <ProgressRewardsScreen />;
       case 'profile':
         return <ProfileSettingsScreen />;
-      case 'mail':
-        return <StudyMailScreen />;
       case 'squads':
         return <FriendsSquadScreen />;
       default:

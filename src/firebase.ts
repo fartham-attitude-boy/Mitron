@@ -3,89 +3,38 @@ import {
   getAuth,
   GoogleAuthProvider,
   onAuthStateChanged,
-  reauthenticateWithPopup,
   signInWithPopup,
   User,
 } from 'firebase/auth';
 import { doc, getDocFromServer, getFirestore } from 'firebase/firestore';
 import firebaseConfig from '../firebase-applet-config.json';
 
-// Minimal Gmail scopes requested ONLY when a user explicitly opts into Study Mail
-export const SCOPES = [
-  'https://www.googleapis.com/auth/gmail.readonly',
-  'https://www.googleapis.com/auth/gmail.modify',
-  'https://www.googleapis.com/auth/gmail.compose',
-  'https://www.googleapis.com/auth/gmail.send',
-];
-
 const app = initializeApp(firebaseConfig);
 export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
 export const auth = getAuth(app);
 
-// Standard Google Sign-In provider (ZERO restricted Workspace scopes so any Google account can sign in)
+// Standard Google Sign-In provider
 const basicAuthProvider = new GoogleAuthProvider();
 basicAuthProvider.setCustomParameters({
   prompt: 'select_account',
 });
 
-function buildGmailProvider(loginHint?: string | null): GoogleAuthProvider {
-  const gmailProvider = new GoogleAuthProvider();
-  for (const scope of SCOPES) {
-    gmailProvider.addScope(scope);
-  }
-  const params: Record<string, string> = {
-    prompt: 'consent',
-    include_granted_scopes: 'true',
-  };
-  if (loginHint) {
-    params.login_hint = loginHint;
-  }
-  gmailProvider.setCustomParameters(params);
-  return gmailProvider;
-}
-
-let cachedAccessToken: string | null = null;
-const tokenListeners = new Set<(token: string | null) => void>();
-
-function notifyTokenListeners() {
-  tokenListeners.forEach((cb) => cb(cachedAccessToken));
-}
-
-export function subscribeAccessToken(cb: (token: string | null) => void) {
-  tokenListeners.add(cb);
-  cb(cachedAccessToken);
-  return () => {
-    tokenListeners.delete(cb);
-  };
-}
-
-export const initAuth = (
-  onAuthChange: (user: User | null, accessToken: string | null) => void
-) => {
+export const initAuth = (onAuthChange: (user: User | null) => void) => {
   return onAuthStateChanged(auth, (user: User | null) => {
-    if (user) {
-      onAuthChange(user, cachedAccessToken);
-    } else {
-      cachedAccessToken = null;
-      notifyTokenListeners();
-      onAuthChange(null, null);
-    }
+    onAuthChange(user);
   });
 };
 
-let signInInFlight: Promise<{ user: User; accessToken: string | null } | null> | null = null;
+let signInInFlight: Promise<{ user: User } | null> | null = null;
 
-// Primary Login: Uses standard Google Auth only (no restricted Gmail scopes)
-export const googleSignIn = async (): Promise<{ user: User; accessToken: string | null } | null> => {
+export const googleSignIn = async (): Promise<{ user: User } | null> => {
   if (signInInFlight) {
     return signInInFlight;
   }
   signInInFlight = (async () => {
     try {
       const result = await signInWithPopup(auth, basicAuthProvider);
-      cachedAccessToken = null;
-      notifyTokenListeners();
-      return { user: result.user, accessToken: null };
+      return { user: result.user };
     } catch (error) {
       const code = (error as { code?: string })?.code ?? '';
       if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
@@ -102,50 +51,7 @@ export const googleSignIn = async (): Promise<{ user: User; accessToken: string 
   return signInInFlight;
 };
 
-// Optional Gmail Connect: Requests minimal Gmail scopes only inside Study Mail / Profile
-export const connectGmail = async (): Promise<{ user: User; accessToken: string | null } | null> => {
-  if (signInInFlight) {
-    return signInInFlight;
-  }
-  signInInFlight = (async () => {
-    try {
-      const currentUser = auth.currentUser;
-      const gmailProvider = buildGmailProvider(currentUser?.email);
-      const result = currentUser
-        ? await reauthenticateWithPopup(currentUser, gmailProvider)
-        : await signInWithPopup(auth, gmailProvider);
-      const credential = GoogleAuthProvider.credentialFromResult(result);
-      cachedAccessToken = credential?.accessToken ?? null;
-      notifyTokenListeners();
-      return { user: result.user, accessToken: cachedAccessToken };
-    } catch (error) {
-      const code = (error as { code?: string })?.code ?? '';
-      if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
-        return null;
-      }
-      if (code !== 'auth/popup-blocked') {
-        console.warn('Gmail connect failed:', code || error);
-      }
-      throw error;
-    } finally {
-      signInInFlight = null;
-    }
-  })();
-  return signInInFlight;
-};
-
-export const getAccessToken = async (): Promise<string | null> => {
-  return cachedAccessToken;
-};
-
-export const clearAccessToken = () => {
-  cachedAccessToken = null;
-  notifyTokenListeners();
-};
-
 export const logout = async () => {
-  cachedAccessToken = null;
-  notifyTokenListeners();
   await auth.signOut();
 };
 

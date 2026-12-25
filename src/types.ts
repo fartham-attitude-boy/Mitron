@@ -9,7 +9,6 @@ export type ScreenId =
   | 'cyber'
   | 'progress'
   | 'profile'
-  | 'mail'
   | 'squads';
 
 export type BuddyMode = 'doubt' | 'counsellor' | 'bestie';
@@ -159,12 +158,6 @@ export interface LeaderboardEntry {
   xp: number;
   streakDays: number;
   isUser?: boolean;
-}
-
-export interface MailComposeSeed {
-  to?: string;
-  subject?: string;
-  body?: string;
 }
 
 export interface PublicStudentCard {

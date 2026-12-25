@@ -781,25 +781,6 @@ export function SmartNotesScreen() {
               </button>
               <button
                 type="button"
-                onClick={() =>
-                  navigate('mail', {
-                    mailSeed: {
-                      subject: `CBSE Revision Notes: ${activeNote.title} (${activeNote.grade} ${activeNote.subject})`,
-                      body: `${activeNote.title}\n${activeNote.chapterLabel}\n\n${
-                        eli12 ? activeNote.eli12Summary : activeNote.academicSummary
-                      }\n\nKey Formulas:\n${activeNote.formulas
-                        .map((f) => `• ${f.name}: ${f.equation}`)
-                        .join('\n')}`,
-                    },
-                  })
-                }
-                aria-label="Email notes via Gmail"
-                className="w-9 h-9 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high text-light-secondary dark:text-dark-secondary flex items-center justify-center cursor-pointer"
-              >
-                <span className="material-symbols-outlined text-[18px]">mail</span>
-              </button>
-              <button
-                type="button"
                 onClick={() => handleDeleteNote(activeNote.id)}
                 aria-label="Delete note"
                 className="w-9 h-9 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-error dark:hover:text-dark-error flex items-center justify-center cursor-pointer"

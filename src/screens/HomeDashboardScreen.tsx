@@ -18,7 +18,6 @@ const MOOD_LABELS: Record<number, { en: string; hi: string }> = {
 export function HomeDashboardScreen() {
   const {
     user,
-    gmailConnected,
     profile,
     tasks,
     notes,
@@ -181,16 +180,6 @@ export function HomeDashboardScreen() {
               <span className="font-mono text-label-sm font-semibold tabular-nums">{profile.streakDays}d</span>
             </button>
             <PWAInstallButton variant="compact" />
-            <button
-              type="button"
-              onClick={() => navigate('mail')}
-              aria-label="Open Study Mail"
-              className="w-9 h-9 rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-indigo-600 dark:text-indigo-400 flex items-center justify-center hover:border-indigo-400 active:scale-95 transition-transform duration-150 cursor-pointer"
-            >
-              <span className="material-symbols-outlined text-[19px]" aria-hidden="true">
-                mail
-              </span>
-            </button>
             <button
               type="button"
               onClick={toggleTheme}
@@ -533,8 +522,8 @@ export function HomeDashboardScreen() {
         )}
       </section>
 
-      {/* Secondary Navigation Rows: Squads & Study Mail */}
-      <div className="mitron-rise-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+      {/* Secondary Navigation Row: Friends & Squads */}
+      <div className="mitron-rise-4 grid grid-cols-1 gap-4">
         <button
           type="button"
           onClick={() => navigate('squads')}
@@ -560,31 +549,6 @@ export function HomeDashboardScreen() {
               <span className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">
                 {friends.length} {friends.length === 1 ? 'friend' : 'friends'} · {mySquads.length}{' '}
                 {mySquads.length === 1 ? 'squad' : 'squads'}
-              </span>
-            </div>
-          </div>
-          <span className="material-symbols-outlined text-[19px] text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0" aria-hidden="true">
-            chevron_right
-          </span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => navigate('mail')}
-          className="card-3d card-3d-hover text-left rounded-2xl bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-4 sm:p-5 flex items-center justify-between gap-3 cursor-pointer"
-        >
-          <div className="flex items-center gap-3 min-w-0">
-            <span className="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 to-rose-500 text-white flex items-center justify-center shrink-0">
-              <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
-                mail
-              </span>
-            </span>
-            <div className="flex flex-col min-w-0">
-              <span className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface truncate">
-                {hi ? 'स्टडी मेल (Gmail)' : 'Study Mail'}
-              </span>
-              <span className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">
-                {gmailConnected ? 'School emails & weekly digest' : 'Connect Gmail inbox'}
               </span>
             </div>
           </div>

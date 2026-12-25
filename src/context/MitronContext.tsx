@@ -18,14 +18,12 @@ import {
 } from 'firebase/firestore';
 import { DEFAULT_PROFILE } from '../data/seedData';
 import {
-  connectGmail,
   db,
   googleSignIn,
   handleFirestoreError,
   initAuth,
   logout,
   OperationType,
-  subscribeAccessToken,
 } from '../firebase';
 import {
   AppToast,
@@ -43,7 +41,6 @@ import {
   JournalEntry,
   LanguageCode,
   LeaderboardEntry,
-  MailComposeSeed,
   NoteChapter,
   NotePage,
   PendingNoteJob,
@@ -129,26 +126,20 @@ interface BuddySeedRequest {
   prompt?: string;
 }
 
-interface NavigateSeed extends BuddySeedRequest {
-  mailSeed?: MailComposeSeed;
-}
+interface NavigateSeed extends BuddySeedRequest {}
 
 interface MitronContextValue {
   authReady: boolean;
   user: User | null;
-  gmailConnected: boolean;
   authLoading: boolean;
   authError: string;
   syncingData: boolean;
   signInWithGoogle: () => Promise<boolean>;
-  connectGmailAccount: () => Promise<boolean>;
   signOutUser: () => Promise<void>;
   screen: ScreenId;
   navigate: (to: ScreenId, seed?: NavigateSeed) => void;
   buddySeed: BuddySeedRequest | null;
   clearBuddySeed: () => void;
-  mailSeed: MailComposeSeed | null;
-  clearMailSeed: () => void;
   profile: UserProfile;
   tasks: StudyTask[];
   notes: NoteChapter[];
@@ -302,7 +293,6 @@ function toMillis(ts: unknown): number {
 export function MitronProvider({ children }: { children: React.ReactNode }) {
   const [authReady, setAuthReady] = useState(false);
   const [user, setUser] = useState<User | null>(null);
-  const [gmailConnected, setGmailConnected] = useState(false);
   const [authLoading, setAuthLoading] = useState(false);
   const [authError, setAuthError] = useState('');
   const [syncingData, setSyncingData] = useState(false);
@@ -310,7 +300,6 @@ export function MitronProvider({ children }: { children: React.ReactNode }) {
 
   const [screen, setScreen] = useState<ScreenId>('home');
   const [buddySeed, setBuddySeed] = useState<BuddySeedRequest | null>(null);
-  const [mailSeed, setMailSeed] = useState<MailComposeSeed | null>(null);
 
   const [profile, setProfile] = useState<UserProfile>(DEFAULT_PROFILE);
   const [tasks, setTasks] = useState<StudyTask[]>([]);
@@ -467,21 +456,16 @@ export function MitronProvider({ children }: { children: React.ReactNode }) {
     }
   }, [profile.darkMode]);
 
-  // Subscribe to Firebase Auth & in-memory Gmail access token
+  // Subscribe to Firebase Auth
   useEffect(() => {
-    const unsubToken = subscribeAccessToken((token) => {
-      setGmailConnected(Boolean(token));
-    });
-    const unsubAuth = initAuth((authUser, token) => {
+    const unsubAuth = initAuth((authUser) => {
       setUser(authUser);
-      setGmailConnected(Boolean(token));
       setAuthReady(true);
       if (!authUser) {
         initialRouteAppliedRef.current = false;
         storedUserStreakRef.current = null;
         dailyLogsLoadedRef.current = false;
         setBuddySeed(null);
-        setMailSeed(null);
         setProfile(DEFAULT_PROFILE);
         setTasks([]);
         setNotes([]);
@@ -513,7 +497,6 @@ export function MitronProvider({ children }: { children: React.ReactNode }) {
     });
 
     return () => {
-      unsubToken();
       unsubAuth();
       if (moodTimerRef.current !== null) {
         window.clearTimeout(moodTimerRef.current);
@@ -1280,29 +1263,6 @@ export function MitronProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
-  const connectGmailAccount = async (): Promise<boolean> => {
-    if (authLoading) return false;
-    setAuthLoading(true);
-    setAuthError('');
-    try {
-      const result = await connectGmail();
-      if (!result) {
-        setAuthError('Gmail popup was closed before completing.');
-        return false;
-      }
-      if (!result.accessToken) {
-        setAuthError('Google did not return Gmail access. Please tap Connect Gmail again and allow all Gmail permissions.');
-        return false;
-      }
-      return true;
-    } catch (err) {
-      setAuthError(formatAuthError(err));
-      return false;
-    } finally {
-      setAuthLoading(false);
-    }
-  };
-
   const signOutUser = async () => {
     if (moodTimerRef.current !== null) {
       window.clearTimeout(moodTimerRef.current);
@@ -1315,15 +1275,11 @@ export function MitronProvider({ children }: { children: React.ReactNode }) {
     if (seed?.prompt || seed?.mode) {
       setBuddySeed({ mode: seed.mode, prompt: seed.prompt });
     }
-    if (seed?.mailSeed) {
-      setMailSeed(seed.mailSeed);
-    }
     setScreen(to);
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   };
 
   const clearBuddySeed = () => setBuddySeed(null);
-  const clearMailSeed = () => setMailSeed(null);
 
   const toggleTheme = () => {
     const nextDark = !profileRef.current.darkMode;
@@ -2946,19 +2902,15 @@ export function MitronProvider({ children }: { children: React.ReactNode }) {
       value={{
         authReady,
         user,
-        gmailConnected,
         authLoading,
         authError,
         syncingData,
         signInWithGoogle,
-        connectGmailAccount,
         signOutUser,
         screen,
         navigate,
         buddySeed,
         clearBuddySeed,
-        mailSeed,
-        clearMailSeed,
         profile,
         tasks,
         notes,

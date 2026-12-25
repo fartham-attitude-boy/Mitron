@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { GoogleSignInButton } from '../components/GoogleSignInButton';
 import { AaravAvatarSvg } from '../components/MascotSvgs';
 import { PWAInstallButton } from '../components/PWAInstallButton';
 import {
@@ -11,13 +10,8 @@ import {
 export function ProfileSettingsScreen() {
   const {
     user,
-    gmailConnected,
-    authLoading,
-    connectGmailAccount,
     signOutUser,
     profile,
-    tasks,
-    notes,
     friends,
     mySquads,
     pendingSocialCount,
@@ -83,37 +77,6 @@ export function ProfileSettingsScreen() {
     navigator.clipboard?.writeText(`@${profile.username}`).catch(() => {});
     setCopiedHandle(true);
     window.setTimeout(() => setCopiedHandle(false), 1800);
-  };
-
-  const openWeeklyDigestInMail = () => {
-    const doneTasks = tasks.filter((t) => t.done);
-    const quizPct =
-      profile.quizTotal > 0
-        ? `${Math.round((profile.quizCorrect / profile.quizTotal) * 100)}% (${profile.quizCorrect}/${profile.quizTotal})`
-        : 'No quizzes attempted yet';
-    const body = [
-      `Hi,`,
-      ``,
-      `Here is ${profile.name}'s Weekly Mitron Study Digest (Class ${gradeNum} CBSE${profile.school ? ` • ${profile.school}` : ''}):`,
-      `• Total XP Earned: ${profile.xp.toLocaleString()} XP`,
-      `• Focus Time Logged: ${profile.focusMinutes} minutes`,
-      `• Mock Quiz Accuracy: ${quizPct}`,
-      `• Smart Notes Created: ${notes.length}`,
-      `• Subjects: ${profile.subjects.join(', ')}`,
-      `• Completed Study Tasks (${doneTasks.length}/${tasks.length}): ${
-        doneTasks.length > 0 ? doneTasks.map((t) => t.title).join('; ') : 'Getting started!'
-      }`,
-      ``,
-      `(Privacy note: Shares study progress only—never private AI chats or journal entries.)`,
-    ].join('\n');
-
-    navigate('mail', {
-      mailSeed: {
-        to: user?.email ?? '',
-        subject: `Mitron Weekly Study Digest • ${profile.name} (Class ${gradeNum})`,
-        body,
-      },
-    });
   };
 
   return (
@@ -286,44 +249,19 @@ export function ProfileSettingsScreen() {
       {/* Download / Install PWA App Card */}
       <PWAInstallButton variant="card" />
 
-      {/* Google Account & Gmail Integration Card */}
-      <section className="card-3d bg-light-surface-container-lowest dark:bg-dark-surface-container rounded-xl border border-light-outline-variant/60 dark:border-dark-outline-variant/80 p-gutter-lg flex flex-col gap-gutter-md">
+      {/* Google Account Sync Card */}
+      <section className="card-3d bg-light-surface-container-lowest dark:bg-dark-surface-container rounded-xl border border-light-outline-variant/60 dark:border-dark-outline-variant/80 p-gutter-lg flex flex-col gap-gutter-sm">
         <div className="flex items-center justify-between gap-2">
           <h2 className="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">
-            {hi ? 'Google और Gmail' : 'Google Account & Gmail'}
+            {hi ? 'Google खाता' : 'Google Account'}
           </h2>
-          <span
-            className={`px-3 py-1 rounded-full font-label text-label-sm ${
-              gmailConnected
-                ? 'bg-mint-container text-on-mint-container'
-                : 'bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant'
-            }`}
-          >
-            {gmailConnected ? 'Gmail Active' : 'Reconnect Needed'}
+          <span className="px-3 py-1 rounded-full font-label text-label-sm bg-mint-container text-on-mint-container">
+            {hi ? 'सिंक चालू' : 'Synced'}
           </span>
         </div>
         <p className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
           Your notes, homework, XP, reflection journal, Study Squads, and Buddy chat history sync automatically with Firebase under your Google account.
         </p>
-        <div className="flex flex-wrap items-center gap-gutter-sm">
-          <button
-            type="button"
-            onClick={() => navigate('mail')}
-            className="min-h-[42px] px-4 py-2 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary inline-flex items-center gap-1.5 cursor-pointer"
-          >
-            <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
-              mail
-            </span>
-            <span className="font-label text-label-md">Open Study Mail</span>
-          </button>
-          {!gmailConnected && (
-            <GoogleSignInButton
-              onClick={() => void connectGmailAccount()}
-              loading={authLoading}
-              label="Connect Gmail"
-            />
-          )}
-        </div>
       </section>
 
       {/* Preferences Section */}
@@ -492,17 +430,6 @@ export function ProfileSettingsScreen() {
             <span className="w-5 h-5 rounded-full bg-light-surface-container-lowest shadow-sm" />
           </button>
         </div>
-
-        <button
-          type="button"
-          onClick={openWeeklyDigestInMail}
-          className="min-h-[42px] px-4 py-2 rounded-full bg-light-surface-variant dark:bg-dark-surface-variant text-light-primary dark:text-dark-primary inline-flex items-center justify-center gap-1.5 cursor-pointer self-start"
-        >
-          <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
-            forward_to_inbox
-          </span>
-          <span className="font-label text-label-md">Send Weekly Digest via Gmail</span>
-        </button>
       </section>
 
       {/* Sign Out Action */}
