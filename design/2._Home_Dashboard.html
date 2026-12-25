@@ -1,0 +1,426 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home Dashboard — Mitron</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="66841166c541d81c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'electric-purple': '#7C3AED',
+        'hot-pink': '#EC4899',
+        'sky-blue': '#0EA5E9',
+        'mint': '#10B981',
+        'on-mint': '#393939',
+        'mint-container': '#D1FAE5',
+        'on-mint-container': '#064E3B',
+        'lime': '#A3E635',
+        'on-lime': '#1A2E05',
+        'success': '#059669',
+        'on-success': '#1C1C1C',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#5300B7',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#6D28D9',
+        'light-on-primary-container': '#DAC5FF',
+        'light-secondary': '#B4136D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FD56A7',
+        'light-on-secondary-container': '#600037',
+        'light-tertiary': '#004565',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#005E87',
+        'light-on-tertiary-container': '#9DD5FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FEF7FF',
+        'light-on-background': '#1D1A24',
+        'light-surface': '#FEF7FF',
+        'light-surface-dim': '#DFD7E5',
+        'light-surface-bright': '#FEF7FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F9F1FF',
+        'light-surface-container': '#F3EBF9',
+        'light-surface-container-high': '#EDE5F3',
+        'light-surface-container-highest': '#E8E0EE',
+        'light-on-surface': '#1D1A24',
+        'light-surface-variant': '#E9DFF4',
+        'light-on-surface-variant': '#4A4455',
+        'light-outline': '#7B7486',
+        'light-outline-variant': '#CCC3D7',
+        'light-inverse-surface': '#332F39',
+        'light-inverse-on-surface': '#F6EEFC',
+        'light-inverse-primary': '#D3BBFF',
+        'dark-primary': '#D3BBFF',
+        'dark-on-primary': '#3F008D',
+        'dark-primary-container': '#6D28D9',
+        'dark-on-primary-container': '#DAC5FF',
+        'dark-secondary': '#FFB0CD',
+        'dark-on-secondary': '#640039',
+        'dark-secondary-container': '#AA0266',
+        'dark-on-secondary-container': '#FFBAD3',
+        'dark-tertiary': '#89CEFF',
+        'dark-on-tertiary': '#00344D',
+        'dark-tertiary-container': '#005E87',
+        'dark-on-tertiary-container': '#9DD5FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#15121B',
+        'dark-on-background': '#E8E0EE',
+        'dark-surface': '#15121B',
+        'dark-surface-dim': '#15121B',
+        'dark-surface-bright': '#3C3742',
+        'dark-surface-container-lowest': '#100D16',
+        'dark-surface-container-low': '#1D1A24',
+        'dark-surface-container': '#221E28',
+        'dark-surface-container-high': '#2C2833',
+        'dark-surface-container-highest': '#37333E',
+        'dark-on-surface': '#E8E0EE',
+        'dark-surface-variant': '#4A4455',
+        'dark-on-surface-variant': '#CCC3D7',
+        'dark-outline': '#958DA1',
+        'dark-outline-variant': '#4A4455',
+        'dark-inverse-surface': '#E8E0EE',
+        'dark-inverse-on-surface': '#332F39',
+        'dark-inverse-primary': '#7331DF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '800' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'tap-squish': '120ms',
+        'card-enter': '240ms',
+        'sheet-exit': '160ms',
+      },
+      transitionDelay: {
+        'tap-squish': '0ms',
+        'card-enter': '0ms',
+        'sheet-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'tap-squish': 'ease-out',
+        'card-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'sheet-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&amp;family=Poppins:wght@400;500;600;700&amp;family=Geist+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .scene-3d { perspective: 1000px; }
+    .card-3d {
+      transform-style: preserve-3d;
+      box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      transition: transform 200ms cubic-bezier(0.2, 0, 0, 1), box-shadow 200ms ease;
+    }
+    .card-3d:hover {
+      transform: translateY(-3px) rotateX(2deg);
+      box-shadow: 0 18px 34px -8px rgba(124, 58, 237, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+    .tile-3d {
+      box-shadow: 0 6px 0 rgba(16, 13, 22, 0.9), 0 12px 20px -6px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      transition: transform 120ms ease-out, box-shadow 120ms ease-out;
+    }
+    .tile-3d:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 rgba(16, 13, 22, 0.9), 0 4px 10px -4px rgba(0, 0, 0, 0.4);
+    }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+  <div class="scene-3d min-h-screen max-w-[390px] mx-auto px-page-margin pt-gutter-lg pb-28 flex flex-col gap-gutter-lg">
+
+    <!-- Top App Header with 3D Vector Avatar -->
+    <header class="flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <a href="../profile-settings/ProfileSettings.html" class="w-12 h-12 rounded-full bg-gradient-to-br from-electric-purple to-hot-pink p-0.5 shadow-lg shrink-0">
+          <div class="w-full h-full rounded-full bg-dark-surface-container-lowest flex items-center justify-center">
+            <svg viewBox="0 0 48 48" class="w-10 h-10" aria-label="Aarav vector avatar">
+              <defs>
+                <radialGradient id="avGrad" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#D3BBFF"></stop>
+                  <stop offset="100%" stop-color="#5300B7"></stop>
+                </radialGradient>
+              </defs>
+              <circle cx="24" cy="18" r="9" fill="url(#avGrad)"></circle>
+              <path d="M9 40 C9 31, 39 31, 39 40 Z" fill="url(#avGrad)"></path>
+            </svg>
+          </div>
+        </a>
+        <div class="flex flex-col">
+          <div class="flex items-center gap-gutter-xs">
+            <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface">
+              Hey Aarav
+            </h1>
+            <span class="material-symbols-outlined text-[22px] text-lime" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">waving_hand</span>
+          </div>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Mitron • Class 10 CBSE
+          </span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../progress-rewards/ProgressRewards.html" class="min-h-[36px] px-3 py-1.5 rounded-full bg-light-secondary-container/25 dark:bg-dark-secondary-container/40 text-light-secondary dark:text-dark-secondary inline-flex items-center gap-1 border border-dark-outline-variant/40">
+          <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>
+          <span data-design-text-token="label-md" class="font-mono text-label-md tabular-nums">14d</span>
+        </a>
+        <button type="button" onclick="toggleTheme()" aria-label="Toggle theme" class="w-10 h-10 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/80 text-light-on-surface dark:text-dark-on-surface flex items-center justify-center active:scale-95 transition-transform duration-tap-squish">
+          <span id="theme-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">light_mode</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 3D XP & Level Banner -->
+    <a href="../progress-rewards/ProgressRewards.html" class="card-3d rounded-xl bg-gradient-to-r from-light-primary via-light-primary-container to-light-secondary p-gutter-lg text-light-on-primary flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-8 h-8 rounded-full bg-light-on-primary/20 flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bolt</span>
+          </span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Level 8 • Board Ace</span>
+        </div>
+        <span id="xp-counter" data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">1,420 / 1,600 XP</span>
+      </div>
+      <div class="w-full h-2.5 rounded-full bg-light-on-primary/25 overflow-hidden">
+        <div id="xp-bar" class="w-[88%] h-full rounded-full bg-lime transition-all duration-300"></div>
+      </div>
+    </a>
+
+    <!-- Daily Mood Check-in (3D Vector Mood Face + Interactive Slider) -->
+    <section class="card-3d bg-light-surface-container-lowest dark:bg-dark-surface-container rounded-xl border border-light-outline-variant/60 dark:border-dark-outline-variant/80 p-gutter-lg flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between">
+        <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">
+          Daily Mood Check-in
+        </h2>
+        <span id="mood-label" data-design-text-token="label-md" class="font-label text-label-md text-light-primary dark:text-dark-primary">Feeling Good</span>
+      </div>
+      <div class="flex items-center gap-gutter-md pt-gutter-xs">
+        <svg id="mood-svg" viewBox="0 0 36 36" class="w-9 h-9 shrink-0" aria-hidden="true">
+          <defs>
+            <radialGradient id="moodGrad" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#D1FAE5"></stop>
+              <stop offset="100%" stop-color="#10B981"></stop>
+            </radialGradient>
+          </defs>
+          <circle cx="18" cy="18" r="16" fill="url(#moodGrad)"></circle>
+          <circle cx="12.5" cy="14" r="2" fill="#064E3B"></circle>
+          <circle cx="23.5" cy="14" r="2" fill="#064E3B"></circle>
+          <path id="mood-mouth" d="M12 22 Q18 27 24 22" fill="none" stroke="#064E3B" stroke-width="2.2" stroke-linecap="round"></path>
+        </svg>
+        <input type="range" min="1" max="5" value="4" oninput="updateMood(this.value)" aria-label="Daily mood slider" class="w-full accent-electric-purple cursor-pointer">
+      </div>
+    </section>
+
+    <!-- Upcoming Exam Countdown -->
+    <a href="../exam-prep/ExamPrep.html" class="card-3d rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant/60 dark:border-dark-outline-variant/80 p-gutter-lg flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <span class="w-12 h-12 rounded-lg bg-sky-blue/20 text-light-tertiary dark:text-dark-tertiary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">timer</span>
+        </span>
+        <div class="flex flex-col">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Science Pre-Board</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Chapters 1–5 Revision Ready</span>
+        </div>
+      </div>
+      <div class="px-3 py-1.5 rounded-full bg-light-tertiary dark:bg-dark-tertiary text-light-on-tertiary dark:text-dark-on-tertiary shrink-0">
+        <span data-design-text-token="label-md" class="font-mono text-label-md tabular-nums">6d left</span>
+      </div>
+    </a>
+
+    <!-- 3D Quick-Action Tiles -->
+    <section class="flex flex-col gap-gutter-md">
+      <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">
+        Quick Actions
+      </h2>
+      <div class="grid grid-cols-3 gap-gutter-sm items-stretch">
+        <a href="../smart-notes/SmartNotes.html" class="tile-3d h-full bg-light-surface-container-lowest dark:bg-dark-surface-container rounded-xl border border-light-outline-variant/60 dark:border-dark-outline-variant/80 p-gutter-md flex flex-col items-center justify-center gap-gutter-sm text-center">
+          <span class="w-11 h-11 rounded-lg bg-light-surface-variant dark:bg-dark-surface-variant text-light-primary dark:text-dark-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu_book</span>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Notes</span>
+        </a>
+
+        <a href="../ai-chat-buddy/AiChatBuddy.html" class="tile-3d h-full bg-light-surface-container-lowest dark:bg-dark-surface-container rounded-xl border border-light-outline-variant/60 dark:border-dark-outline-variant/80 p-gutter-md flex flex-col items-center justify-center gap-gutter-sm text-center">
+          <span class="w-11 h-11 rounded-lg bg-hot-pink/20 text-light-secondary dark:text-dark-secondary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">psychology_alt</span>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Doubts</span>
+        </a>
+
+        <a href="../homework-helper/HomeworkHelper.html" class="tile-3d h-full bg-light-surface-container-lowest dark:bg-dark-surface-container rounded-xl border border-light-outline-variant/60 dark:border-dark-outline-variant/80 p-gutter-md flex flex-col items-center justify-center gap-gutter-sm text-center">
+          <span class="w-11 h-11 rounded-lg bg-warning-container text-on-warning-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">edit_note</span>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Homework</span>
+        </a>
+
+        <a href="../exam-prep/ExamPrep.html" class="tile-3d h-full bg-light-surface-container-lowest dark:bg-dark-surface-container rounded-xl border border-light-outline-variant/60 dark:border-dark-outline-variant/80 p-gutter-md flex flex-col items-center justify-center gap-gutter-sm text-center">
+          <span class="w-11 h-11 rounded-lg bg-sky-blue/20 text-light-tertiary dark:text-dark-tertiary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">quiz</span>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Exams</span>
+        </a>
+
+        <a href="../chill-zone/ChillZone.html" class="tile-3d h-full bg-light-surface-container-lowest dark:bg-dark-surface-container rounded-xl border border-light-outline-variant/60 dark:border-dark-outline-variant/80 p-gutter-md flex flex-col items-center justify-center gap-gutter-sm text-center">
+          <span class="w-11 h-11 rounded-lg bg-mint-container text-on-mint-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">spa</span>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Chill Zone</span>
+        </a>
+
+        <a href="../cyber-safe-academy/CyberSafeAcademy.html" class="tile-3d h-full bg-light-surface-container-lowest dark:bg-dark-surface-container rounded-xl border border-light-outline-variant/60 dark:border-dark-outline-variant/80 p-gutter-md flex flex-col items-center justify-center gap-gutter-sm text-center">
+          <span class="w-11 h-11 rounded-lg bg-light-surface-variant dark:bg-dark-surface-variant text-light-primary dark:text-dark-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">shield_lock</span>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Cyber Safe</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Interactive Today's Study Plan -->
+    <section class="card-3d bg-light-surface-container-lowest dark:bg-dark-surface-container rounded-xl border border-light-outline-variant/60 dark:border-dark-outline-variant/80 p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">
+          Today&#39;s Study Plan
+        </h2>
+        <span id="plan-count" data-design-text-token="label-md" class="font-label text-label-md text-light-primary dark:text-dark-primary">1 of 2 done</span>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <button type="button" onclick="toggleTask(this, 40)" data-done="true" class="w-full p-gutter-md rounded-lg bg-mint-container/30 dark:bg-dark-surface-container-high flex items-center justify-between gap-gutter-sm text-left">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="task-icon material-symbols-outlined text-on-mint-container dark:text-mint text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+            <span class="task-text font-body text-body-md text-light-on-surface dark:text-dark-on-surface line-through opacity-75">Quadratic Equations Ex 4.2</span>
+          </div>
+          <span data-design-text-token="label-md" class="font-mono text-label-md text-on-mint-container dark:text-mint">+40 XP</span>
+        </button>
+
+        <button type="button" onclick="toggleTask(this, 30)" data-done="false" class="w-full p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-high flex items-center justify-between gap-gutter-sm text-left">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="task-icon material-symbols-outlined text-light-primary dark:text-dark-primary text-[20px]" aria-hidden="true">radio_button_unchecked</span>
+            <span class="task-text font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Life Processes Flashcards</span>
+          </div>
+          <span data-design-text-token="label-md" class="font-mono text-label-md text-light-primary dark:text-dark-primary">+30 XP</span>
+        </button>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Shared 5-Tab Floating Glassmorphic Bottom Nav -->
+  <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 z-40 px-gutter-lg pb-gutter-lg pt-gutter-sm pointer-events-none">
+    <div class="max-w-[358px] mx-auto bg-light-surface-container-lowest/85 dark:bg-dark-surface-container-high/85 backdrop-blur-md border border-light-outline-variant/60 dark:border-dark-outline-variant/80 rounded-xl shadow-2xl px-gutter-sm py-gutter-xs grid grid-cols-5 items-center pointer-events-auto">
+      <a href="../home-dashboard/HomeDashboard.html" aria-current="page" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 text-light-primary dark:text-dark-primary">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+      </a>
+      <a href="../smart-notes/SmartNotes.html" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu_book</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Notes</span>
+      </a>
+      <a href="../ai-chat-buddy/AiChatBuddy.html" class="flex flex-col items-center justify-center -mt-4">
+        <span class="w-14 h-14 rounded-full bg-gradient-to-tr from-electric-purple to-hot-pink text-light-on-primary shadow-lg shadow-electric-purple/40 flex items-center justify-center active:scale-95 transition-transform duration-tap-squish">
+          <span class="material-symbols-outlined text-[26px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+        </span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary mt-0.5">Buddy</span>
+      </a>
+      <a href="../chill-zone/ChillZone.html" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">spa</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Chill</span>
+      </a>
+      <a href="../profile-settings/ProfileSettings.html" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Profile</span>
+      </a>
+    </div>
+  </nav>
+
+  <script>
+    let xp = 1420;
+    function updateMood(val) {
+      const labels = { 1: 'Stressed', 2: 'Tired', 3: 'Okay', 4: 'Feeling Good', 5: 'Unstoppable' };
+      const mouths = { 1: 'M12 25 Q18 20 24 25', 2: 'M13 24 L23 24', 3: 'M12 23 Q18 24 24 23', 4: 'M12 22 Q18 27 24 22', 5: 'M11 21 Q18 29 25 21' };
+      document.getElementById('mood-label').textContent = labels[val];
+      document.getElementById('mood-mouth').setAttribute('d', mouths[val]);
+    }
+    function toggleTask(btn, pts) {
+      const done = btn.getAttribute('data-done') === 'true';
+      btn.setAttribute('data-done', String(!done));
+      const icon = btn.querySelector('.task-icon');
+      const txt = btn.querySelector('.task-text');
+      if (!done) {
+        icon.textContent = 'check_circle';
+        icon.style.fontVariationSettings = "'FILL' 1";
+        txt.classList.add('line-through', 'opacity-75');
+        xp += pts;
+      } else {
+        icon.textContent = 'radio_button_unchecked';
+        icon.style.fontVariationSettings = "'FILL' 0";
+        txt.classList.remove('line-through', 'opacity-75');
+        xp -= pts;
+      }
+      document.getElementById('xp-counter').textContent = xp.toLocaleString() + ' / 1,600 XP';
+      document.getElementById('xp-bar').style.width = Math.min(100, Math.round((xp / 1600) * 100)) + '%';
+      const totalDone = document.querySelectorAll('[data-done="true"]').length;
+      document.getElementById('plan-count').textContent = totalDone + ' of 2 done';
+    }
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      document.getElementById('theme-icon').textContent = isDark ? 'light_mode' : 'dark_mode';
+    }
+  </script>
+
+
+</body></html>

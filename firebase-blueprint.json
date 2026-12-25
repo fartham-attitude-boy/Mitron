@@ -1,0 +1,315 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private authenticated student profile, unique username, school, grade, preferences, real study metrics, custom exam/project targets, and gamification progress.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "username": { "type": "string", "maxLength": 20, "pattern": "^([a-z0-9_]{3,20})?$" },
+        "school": { "type": "string", "maxLength": 120 },
+        "grade": { "type": "string", "enum": ["6th", "7th", "8th", "9th", "10th", "11th", "12th"] },
+        "stream": { "type": "string", "enum": ["Science", "Commerce", "Humanities"] },
+        "subjects": { "type": "array", "items": { "type": "string", "maxLength": 120 }, "maxItems": 10 },
+        "vibe": { "type": "string", "enum": ["hype", "chill"] },
+        "xp": { "type": "number", "minimum": 0, "maximum": 1000000 },
+        "streakDays": { "type": "number", "minimum": 0, "maximum": 3650 },
+        "moodValue": { "type": "number", "minimum": 1, "maximum": 5 },
+        "moodHistory": { "type": "array", "items": { "type": "number", "minimum": 1, "maximum": 5 }, "maxItems": 14 },
+        "darkMode": { "type": "boolean" },
+        "language": { "type": "string", "enum": ["en", "hi"] },
+        "studyReminders": { "type": "boolean" },
+        "parentalDigest": { "type": "boolean" },
+        "onboarded": { "type": "boolean" },
+        "cyberXpEarned": { "type": "number", "minimum": 0, "maximum": 100000 },
+        "solvedScamIds": { "type": "array", "items": { "type": "string", "maxLength": 120 }, "maxItems": 50 },
+        "socialPrivacyCompleted": { "type": "boolean" },
+        "passwordMissionCompleted": { "type": "boolean" },
+        "focusMinutes": { "type": "number", "minimum": 0, "maximum": 100000 },
+        "quizCorrect": { "type": "number", "minimum": 0, "maximum": 100000 },
+        "quizTotal": { "type": "number", "minimum": 0, "maximum": 100000 },
+        "examName": { "type": "string", "maxLength": 120 },
+        "examDate": { "type": "string", "maxLength": 40 },
+        "projectTitle": { "type": "string", "maxLength": 160 },
+        "projectDueDate": { "type": "string", "maxLength": 40 },
+        "topicStats": { "type": "array", "maxItems": 15 },
+        "seeded": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId", "name", "school", "grade", "stream", "subjects", "vibe",
+        "xp", "streakDays", "moodValue", "moodHistory", "darkMode", "language",
+        "studyReminders", "parentalDigest", "onboarded", "cyberXpEarned",
+        "solvedScamIds", "socialPrivacyCompleted", "seeded", "createdAt", "updatedAt"
+      ]
+    },
+    "UsernameDirectory": {
+      "title": "UsernameDirectory",
+      "description": "Global unique student handle registry mapping lowercase username to public non-PII student card for friend lookup.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "username": { "type": "string", "minLength": 3, "maxLength": 20, "pattern": "^[a-z0-9_]{3,20}$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "school": { "type": "string", "maxLength": 120 },
+        "grade": { "type": "string", "enum": ["6th", "7th", "8th", "9th", "10th", "11th", "12th"] },
+        "xp": { "type": "number", "minimum": 0, "maximum": 1000000 },
+        "streakDays": { "type": "number", "minimum": 0, "maximum": 3650 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "username", "displayName", "school", "grade", "xp", "streakDays", "createdAt", "updatedAt"]
+    },
+    "FriendRequest": {
+      "title": "FriendRequest",
+      "description": "Friend request and accepted friendship record between two students identified by unique username.",
+      "type": "object",
+      "properties": {
+        "fromUid": { "type": "string", "maxLength": 128 },
+        "fromUsername": { "type": "string", "minLength": 3, "maxLength": 20, "pattern": "^[a-z0-9_]{3,20}$" },
+        "fromName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "fromGrade": { "type": "string", "enum": ["6th", "7th", "8th", "9th", "10th", "11th", "12th"] },
+        "fromSchool": { "type": "string", "maxLength": 120 },
+        "toUid": { "type": "string", "maxLength": 128 },
+        "toUsername": { "type": "string", "minLength": 3, "maxLength": 20, "pattern": "^[a-z0-9_]{3,20}$" },
+        "toName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "toGrade": { "type": "string", "enum": ["6th", "7th", "8th", "9th", "10th", "11th", "12th"] },
+        "toSchool": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["pending", "accepted", "declined"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "fromUid", "fromUsername", "fromName", "fromGrade", "fromSchool",
+        "toUid", "toUsername", "toName", "toGrade", "toSchool",
+        "status", "createdAt", "updatedAt"
+      ]
+    },
+    "StudySquad": {
+      "title": "StudySquad",
+      "description": "Collaborative study squad formed by accepted friends with member roster and pending invites.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "tagline": { "type": "string", "maxLength": 140 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "ownerUsername": { "type": "string", "minLength": 3, "maxLength": 20, "pattern": "^[a-z0-9_]{3,20}$" },
+        "grade": { "type": "string", "enum": ["6th", "7th", "8th", "9th", "10th", "11th", "12th"] },
+        "memberIds": { "type": "array", "items": { "type": "string", "maxLength": 128 }, "maxItems": 12 },
+        "memberProfiles": { "type": "array", "maxItems": 12 },
+        "inviteUids": { "type": "array", "items": { "type": "string", "maxLength": 128 }, "maxItems": 12 },
+        "inviteProfiles": { "type": "array", "maxItems": 12 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "name", "tagline", "ownerId", "ownerUsername", "grade",
+        "memberIds", "memberProfiles", "inviteUids", "inviteProfiles",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "SquadPost": {
+      "title": "SquadPost",
+      "description": "Study update or challenge message posted inside a Study Squad.",
+      "type": "object",
+      "properties": {
+        "squadId": { "type": "string", "maxLength": 128 },
+        "authorUid": { "type": "string", "maxLength": 128 },
+        "authorUsername": { "type": "string", "minLength": 3, "maxLength": 20, "pattern": "^[a-z0-9_]{3,20}$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["squadId", "authorUid", "authorUsername", "authorName", "text", "createdAt"]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public non-PII squad leaderboard entry synced from student XP.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "grade": { "type": "string", "enum": ["6th", "7th", "8th", "9th", "10th", "11th", "12th"] },
+        "xp": { "type": "number", "minimum": 0, "maximum": 1000000 },
+        "streakDays": { "type": "number", "minimum": 0, "maximum": 3650 },
+        "isPublic": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "displayName", "grade", "xp", "streakDays", "isPublic", "createdAt", "updatedAt"]
+    },
+    "StudyTask": {
+      "title": "StudyTask",
+      "description": "Student's personal study task item.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "xp": { "type": "number", "minimum": 0, "maximum": 500 },
+        "done": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "xp", "done", "createdAt", "updatedAt"]
+    },
+    "NoteChapter": {
+      "title": "NoteChapter",
+      "description": "Comprehensive 2-3 page NCERT/CBSE chapter smart study notes with formulas, mind map, flashcards, and Search Grounding sources.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "grade": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "chapterLabel": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "eli12Summary": { "type": "string", "minLength": 1, "maxLength": 65000 },
+        "academicSummary": { "type": "string", "minLength": 1, "maxLength": 65000 },
+        "keyReactionLabel": { "type": "string", "maxLength": 160 },
+        "keyReactionFormula": { "type": "string", "maxLength": 500 },
+        "formulas": { "type": "array", "maxItems": 30 },
+        "mindMapTitle": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "mindMapBranches": { "type": "array", "maxItems": 12 },
+        "flashcardQuestion": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "flashcardAnswer": { "type": "string", "minLength": 1, "maxLength": 1600 },
+        "flashcards": { "type": "array", "maxItems": 25 },
+        "pages": { "type": "array", "maxItems": 5 },
+        "sources": { "type": "array", "maxItems": 8 },
+        "highlighted": { "type": "boolean" },
+        "bookmarked": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId", "grade", "subject", "chapterLabel", "title", "eli12Summary",
+        "academicSummary", "keyReactionLabel", "keyReactionFormula", "formulas",
+        "mindMapTitle", "mindMapBranches", "flashcardQuestion", "flashcardAnswer",
+        "highlighted", "bookmarked", "createdAt", "updatedAt"
+      ]
+    },
+    "HomeworkItem": {
+      "title": "HomeworkItem",
+      "description": "Guided homework question with progressive AI hints.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "dueLabel": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "subjectTag": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "question": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "hints": { "type": "array", "minItems": 1, "maxItems": 6 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "dueLabel", "subjectTag", "question", "hints", "createdAt", "updatedAt"]
+    },
+    "ProjectMilestone": {
+      "title": "ProjectMilestone",
+      "description": "Checklist milestone for a student's school project.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "done": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "text", "done", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Private Buddy AI conversation turn across Doubt Solver, Counsellor, and Bestie modes.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "mode": { "type": "string", "enum": ["doubt", "counsellor", "bestie"] },
+        "role": { "type": "string", "enum": ["user", "model"] },
+        "text": { "type": "string", "minLength": 1, "maxLength": 6000 },
+        "citation": { "type": "string", "maxLength": 200 },
+        "sources": { "type": "array", "maxItems": 8 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "mode", "role", "text", "citation", "createdAt"]
+    },
+    "JournalEntry": {
+      "title": "JournalEntry",
+      "description": "Private Chill Zone reflection, gratitude, or brain-dump journal entry.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "prompt": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "content": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "mood": { "type": "number", "minimum": 1, "maximum": 5 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "prompt", "content", "mood", "createdAt"]
+    },
+    "DailyLog": {
+      "title": "DailyLog",
+      "description": "Private daily study calendar check-in and journal entry keyed by YYYY-MM-DD.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "used": { "type": "boolean" },
+        "journal": { "type": "string", "maxLength": 4000 },
+        "prompt": { "type": "string", "maxLength": 160 },
+        "mood": { "type": "number", "minimum": 1, "maximum": 5 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "date", "used", "journal", "prompt", "mood", "createdAt", "updatedAt"]
+    },
+    "DirectChat": {
+      "title": "DirectChat",
+      "description": "1-on-1 direct messaging thread between two accepted Mitron student friends.",
+      "type": "object",
+      "properties": {
+        "participants": { "type": "array", "items": { "type": "string", "maxLength": 128 }, "minItems": 2, "maxItems": 2 },
+        "participantInfo": { "type": "array", "minItems": 2, "maxItems": 2 },
+        "lastMessageText": { "type": "string", "maxLength": 500 },
+        "lastMessageSenderUid": { "type": "string", "maxLength": 128 },
+        "lastMessageSenderName": { "type": "string", "maxLength": 100 },
+        "lastMessageAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "participants", "participantInfo", "lastMessageText",
+        "lastMessageSenderUid", "lastMessageSenderName", "lastMessageAt",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "DirectMessage": {
+      "title": "DirectMessage",
+      "description": "Individual text message inside a 1-on-1 direct chat between accepted friends.",
+      "type": "object",
+      "properties": {
+        "chatId": { "type": "string", "maxLength": 128 },
+        "senderUid": { "type": "string", "maxLength": 128 },
+        "senderUsername": { "type": "string", "minLength": 3, "maxLength": 20, "pattern": "^[a-z0-9_]{3,20}$" },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["chatId", "senderUid", "senderUsername", "senderName", "text", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": "UserProfile", "description": "Private student profile" },
+    "/users/{userId}/tasks/{taskId}": { "schema": "StudyTask", "description": "Student study tasks" },
+    "/users/{userId}/notes/{noteId}": { "schema": "NoteChapter", "description": "2-3 page smart chapter notes" },
+    "/users/{userId}/homework/{homeworkId}": { "schema": "HomeworkItem", "description": "Homework problems and hints" },
+    "/users/{userId}/milestones/{milestoneId}": { "schema": "ProjectMilestone", "description": "Project milestones" },
+    "/users/{userId}/chatMessages/{messageId}": { "schema": "ChatMessage", "description": "Buddy AI chat history" },
+    "/users/{userId}/journal/{entryId}": { "schema": "JournalEntry", "description": "Private Chill Zone journal entries" },
+    "/users/{userId}/dailyLogs/{dateKey}": { "schema": "DailyLog", "description": "Daily calendar check-in and journal" },
+    "/leaderboard/{userId}": { "schema": "LeaderboardEntry", "description": "Public non-PII squad leaderboard" },
+    "/usernames/{handle}": { "schema": "UsernameDirectory", "description": "Unique lowercase student username registry" },
+    "/friendRequests/{requestId}": { "schema": "FriendRequest", "description": "Friend requests and accepted friendships" },
+    "/squads/{squadId}": { "schema": "StudySquad", "description": "Collaborative student study squads" },
+    "/squads/{squadId}/posts/{postId}": { "schema": "SquadPost", "description": "Study squad check-ins and updates" },
+    "/directChats/{chatId}": { "schema": "DirectChat", "description": "1-on-1 direct message chats between friends" },
+    "/directChats/{chatId}/messages/{messageId}": { "schema": "DirectMessage", "description": "Messages inside a 1-on-1 direct chat" }
+  }
+}

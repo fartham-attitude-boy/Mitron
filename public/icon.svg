@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6C3CE9"/>
+      <stop offset="55%" stop-color="#EC4899"/>
+      <stop offset="100%" stop-color="#0EA5E9"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C8FF2E"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="186" fill="#110E1B" fill-opacity="0.24"/>
+  <!-- Stylized M + Open Book Study Emblem -->
+  <path d="M128 346V176c0-14 14-24 27-19l101 44 101-44c13-5 27 5 27 19v170c0 12-10 21-22 21h-26c-11 0-20-9-20-20V235l-49 21c-7 3-15 3-22 0l-49-21v112c0 11-9 20-20 20h-26c-12 0-22-9-22-21z" fill="#FFFFFF"/>
+  <!-- Vibrant Sparkle Star -->
+  <path d="M256 84l11 29 29 11-29 11-11 29-11-29-29-11 29-11z" fill="url(#accent)"/>
+</svg>

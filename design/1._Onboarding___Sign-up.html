@@ -1,0 +1,396 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Onboarding &amp; Sign-up — Mitron</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="66841166c541d81c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'electric-purple': '#7C3AED',
+        'hot-pink': '#EC4899',
+        'sky-blue': '#0EA5E9',
+        'mint': '#10B981',
+        'on-mint': '#393939',
+        'mint-container': '#D1FAE5',
+        'on-mint-container': '#064E3B',
+        'lime': '#A3E635',
+        'on-lime': '#1A2E05',
+        'success': '#059669',
+        'on-success': '#1C1C1C',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#5300B7',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#6D28D9',
+        'light-on-primary-container': '#DAC5FF',
+        'light-secondary': '#B4136D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FD56A7',
+        'light-on-secondary-container': '#600037',
+        'light-tertiary': '#004565',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#005E87',
+        'light-on-tertiary-container': '#9DD5FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FEF7FF',
+        'light-on-background': '#1D1A24',
+        'light-surface': '#FEF7FF',
+        'light-surface-dim': '#DFD7E5',
+        'light-surface-bright': '#FEF7FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F9F1FF',
+        'light-surface-container': '#F3EBF9',
+        'light-surface-container-high': '#EDE5F3',
+        'light-surface-container-highest': '#E8E0EE',
+        'light-on-surface': '#1D1A24',
+        'light-surface-variant': '#E9DFF4',
+        'light-on-surface-variant': '#4A4455',
+        'light-outline': '#7B7486',
+        'light-outline-variant': '#CCC3D7',
+        'light-inverse-surface': '#332F39',
+        'light-inverse-on-surface': '#F6EEFC',
+        'light-inverse-primary': '#D3BBFF',
+        'dark-primary': '#D3BBFF',
+        'dark-on-primary': '#3F008D',
+        'dark-primary-container': '#6D28D9',
+        'dark-on-primary-container': '#DAC5FF',
+        'dark-secondary': '#FFB0CD',
+        'dark-on-secondary': '#640039',
+        'dark-secondary-container': '#AA0266',
+        'dark-on-secondary-container': '#FFBAD3',
+        'dark-tertiary': '#89CEFF',
+        'dark-on-tertiary': '#00344D',
+        'dark-tertiary-container': '#005E87',
+        'dark-on-tertiary-container': '#9DD5FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#15121B',
+        'dark-on-background': '#E8E0EE',
+        'dark-surface': '#15121B',
+        'dark-surface-dim': '#15121B',
+        'dark-surface-bright': '#3C3742',
+        'dark-surface-container-lowest': '#100D16',
+        'dark-surface-container-low': '#1D1A24',
+        'dark-surface-container': '#221E28',
+        'dark-surface-container-high': '#2C2833',
+        'dark-surface-container-highest': '#37333E',
+        'dark-on-surface': '#E8E0EE',
+        'dark-surface-variant': '#4A4455',
+        'dark-on-surface-variant': '#CCC3D7',
+        'dark-outline': '#958DA1',
+        'dark-outline-variant': '#4A4455',
+        'dark-inverse-surface': '#E8E0EE',
+        'dark-inverse-on-surface': '#332F39',
+        'dark-inverse-primary': '#7331DF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '800' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'tap-squish': '120ms',
+        'card-enter': '240ms',
+        'sheet-exit': '160ms',
+      },
+      transitionDelay: {
+        'tap-squish': '0ms',
+        'card-enter': '0ms',
+        'sheet-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'tap-squish': 'ease-out',
+        'card-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'sheet-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&amp;family=Poppins:wght@400;500;600;700&amp;family=Geist+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .scene-3d { perspective: 1000px; }
+    .card-3d {
+      transform-style: preserve-3d;
+      box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      transition: transform 220ms cubic-bezier(0.2, 0, 0, 1), box-shadow 220ms ease;
+    }
+    .card-3d:hover {
+      transform: translateY(-3px) rotateX(2deg);
+      box-shadow: 0 18px 34px -8px rgba(124, 58, 237, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+    .btn-3d {
+      box-shadow: 0 5px 0 rgba(63, 0, 141, 0.85), 0 12px 24px -6px rgba(124, 58, 237, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transition: transform 120ms ease-out, box-shadow 120ms ease-out;
+    }
+    .btn-3d:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 rgba(63, 0, 141, 0.85), 0 4px 10px -4px rgba(124, 58, 237, 0.35);
+    }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+  <div class="scene-3d min-h-screen max-w-[390px] mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
+
+    <!-- Step Progress Header -->
+    <header class="flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Mitron</span>
+        <span class="px-3 py-1 rounded-full bg-light-surface-variant dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary border border-light-outline-variant/40 dark:border-dark-outline-variant/60">
+          <span id="step-label" data-design-text-token="label-md" class="font-label text-label-md">Step 2 of 3</span>
+        </span>
+      </div>
+      <a href="../home-dashboard/HomeDashboard.html" class="min-h-[44px] px-3 inline-flex items-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Skip</span>
+      </a>
+    </header>
+
+    <!-- 3D Progress Bar -->
+    <div class="w-full h-2.5 rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-highest overflow-hidden shadow-inner">
+      <div class="w-2/3 h-full rounded-full bg-gradient-to-r from-electric-purple via-hot-pink to-sky-blue"></div>
+    </div>
+
+    <!-- 3D Mascot Welcome Card (Custom Vector Graphic, Zero AI Images, Zero Emojis) -->
+    <section class="card-3d relative overflow-hidden rounded-xl bg-gradient-to-br from-dark-primary-container/50 via-dark-surface-container to-dark-tertiary-container/40 border border-light-outline-variant/60 dark:border-dark-outline-variant/80 p-gutter-lg flex items-center gap-gutter-lg">
+      <div class="w-20 h-20 rounded-xl bg-dark-surface-container-lowest/70 border border-dark-outline-variant/60 flex items-center justify-center shrink-0 shadow-lg">
+        <svg viewBox="0 0 80 80" class="w-16 h-16" aria-label="Buddy 3D Mascot">
+          <defs>
+            <radialGradient id="buddyBody" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#BB99FF"></stop>
+              <stop offset="55%" stop-color="#7C3AED"></stop>
+              <stop offset="100%" stop-color="#3F008D"></stop>
+            </radialGradient>
+            <linearGradient id="buddyVisor" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#1D1A24"></stop>
+              <stop offset="100%" stop-color="#00344D"></stop>
+            </linearGradient>
+          </defs>
+          <circle cx="40" cy="43" r="28" fill="url(#buddyBody)"></circle>
+          <ellipse cx="32" cy="24" rx="10" ry="4" fill="#FFFFFF" opacity="0.28"></ellipse>
+          <path d="M18 26 L24 14 L32 23 Z" fill="#89CEFF"></path>
+          <path d="M62 26 L56 14 L48 23 Z" fill="#89CEFF"></path>
+          <rect x="20" y="33" width="40" height="18" rx="9" fill="url(#buddyVisor)" stroke="#D3BBFF" stroke-width="2"></rect>
+          <circle cx="31" cy="42" r="4" fill="#A3E635"></circle>
+          <circle cx="49" cy="42" r="4" fill="#A3E635"></circle>
+          <path d="M35 56 Q40 60 45 56" fill="none" stroke="#FFB0CD" stroke-width="2.5" stroke-linecap="round"></path>
+        </svg>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <div class="flex items-center gap-gutter-xs">
+          <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface text-balance">
+            Yo! I&#39;m Buddy
+          </h1>
+          <svg viewBox="0 0 24 24" class="w-6 h-6 shrink-0" aria-hidden="true">
+            <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5Z" fill="#A3E635"></path>
+          </svg>
+        </div>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+          Let&#39;s set up your CBSE study space in 30 seconds.
+        </p>
+      </div>
+    </section>
+
+    <!-- Board & Grade Picker -->
+    <section class="card-3d bg-light-surface-container-lowest dark:bg-dark-surface-container rounded-xl border border-light-outline-variant/60 dark:border-dark-outline-variant/80 p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">
+          Class &amp; Board
+        </h2>
+        <span class="px-3 py-1 rounded-full bg-mint-container text-on-mint-container inline-flex items-center gap-1">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">verified</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">CBSE</span>
+        </span>
+      </div>
+      <div class="grid grid-cols-4 gap-gutter-sm" role="group" aria-label="Select CBSE grade">
+        <button type="button" onclick="selectGrade(this)" class="grade-btn min-h-[44px] rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant/60 dark:border-dark-outline-variant/60 text-light-on-surface dark:text-dark-on-surface active:scale-95 transition-transform duration-tap-squish">
+          <span data-design-text-token="label-md" class="font-label text-label-md">6th</span>
+        </button>
+        <button type="button" onclick="selectGrade(this)" class="grade-btn min-h-[44px] rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant/60 dark:border-dark-outline-variant/60 text-light-on-surface dark:text-dark-on-surface active:scale-95 transition-transform duration-tap-squish">
+          <span data-design-text-token="label-md" class="font-label text-label-md">7th</span>
+        </button>
+        <button type="button" onclick="selectGrade(this)" class="grade-btn min-h-[44px] rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant/60 dark:border-dark-outline-variant/60 text-light-on-surface dark:text-dark-on-surface active:scale-95 transition-transform duration-tap-squish">
+          <span data-design-text-token="label-md" class="font-label text-label-md">8th</span>
+        </button>
+        <button type="button" onclick="selectGrade(this)" class="grade-btn min-h-[44px] rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant/60 dark:border-dark-outline-variant/60 text-light-on-surface dark:text-dark-on-surface active:scale-95 transition-transform duration-tap-squish">
+          <span data-design-text-token="label-md" class="font-label text-label-md">9th</span>
+        </button>
+        <button type="button" onclick="selectGrade(this)" class="grade-btn min-h-[44px] rounded-lg bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary shadow-sm active:scale-95 transition-transform duration-tap-squish">
+          <span data-design-text-token="label-md" class="font-label text-label-md">10th</span>
+        </button>
+        <button type="button" onclick="selectGrade(this, true)" class="grade-btn min-h-[44px] rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant/60 dark:border-dark-outline-variant/60 text-light-on-surface dark:text-dark-on-surface active:scale-95 transition-transform duration-tap-squish">
+          <span data-design-text-token="label-md" class="font-label text-label-md">11th</span>
+        </button>
+        <button type="button" onclick="selectGrade(this, true)" class="grade-btn min-h-[44px] rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant/60 dark:border-dark-outline-variant/60 text-light-on-surface dark:text-dark-on-surface active:scale-95 transition-transform duration-tap-squish">
+          <span data-design-text-token="label-md" class="font-label text-label-md">12th</span>
+        </button>
+      </div>
+
+      <!-- Stream Picker (Contextual for 11-12) -->
+      <div id="stream-picker" class="pt-gutter-xs flex flex-col gap-gutter-sm" hidden>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Pick your stream (Class 11–12)</span>
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <button type="button" onclick="selectStream(this)" class="stream-btn min-h-[40px] rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Science</span>
+          </button>
+          <button type="button" onclick="selectStream(this)" class="stream-btn min-h-[40px] rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Commerce</span>
+          </button>
+          <button type="button" onclick="selectStream(this)" class="stream-btn min-h-[40px] rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Humanities</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Subjects -->
+    <section class="card-3d bg-light-surface-container-lowest dark:bg-dark-surface-container rounded-xl border border-light-outline-variant/60 dark:border-dark-outline-variant/80 p-gutter-lg flex flex-col gap-gutter-md">
+      <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">
+        Your Subjects
+      </h2>
+      <div class="flex flex-wrap gap-gutter-sm">
+        <button type="button" onclick="toggleChip(this)" class="min-h-[40px] px-4 py-2 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary inline-flex items-center gap-1.5 active:scale-95 transition-transform duration-tap-squish">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calculate</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Maths</span>
+        </button>
+        <button type="button" onclick="toggleChip(this)" class="min-h-[40px] px-4 py-2 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary inline-flex items-center gap-1.5 active:scale-95 transition-transform duration-tap-squish">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">science</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Science</span>
+        </button>
+        <button type="button" onclick="toggleChip(this)" class="min-h-[40px] px-4 py-2 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary inline-flex items-center gap-1.5 active:scale-95 transition-transform duration-tap-squish">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">public</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Social Science</span>
+        </button>
+        <button type="button" onclick="toggleChip(this)" class="min-h-[40px] px-4 py-2 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant/60 dark:border-dark-outline-variant/60 text-light-on-surface dark:text-dark-on-surface inline-flex items-center gap-1.5 active:scale-95 transition-transform duration-tap-squish">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">translate</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">English</span>
+        </button>
+        <button type="button" onclick="toggleChip(this)" class="min-h-[40px] px-4 py-2 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant/60 dark:border-dark-outline-variant/60 text-light-on-surface dark:text-dark-on-surface inline-flex items-center gap-1.5 active:scale-95 transition-transform duration-tap-squish">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">code</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">AI / IT</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Pick Your Vibe (Interactive 3D Cards, Vector Graphics) -->
+    <section class="card-3d bg-light-surface-container-lowest dark:bg-dark-surface-container rounded-xl border border-light-outline-variant/60 dark:border-dark-outline-variant/80 p-gutter-lg flex flex-col gap-gutter-md">
+      <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">
+        Pick Your Vibe
+      </h2>
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <button type="button" onclick="selectVibe(this)" class="vibe-btn min-h-[76px] p-gutter-md rounded-lg bg-light-surface-variant dark:bg-dark-surface-variant border-2 border-light-primary dark:border-dark-primary text-left flex flex-col gap-gutter-xs active:scale-95 transition-transform duration-tap-squish">
+          <div class="flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[18px] text-lime" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bolt</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary dark:text-dark-primary">Hype &amp; Fast</span>
+          </div>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">XP streaks &amp; quick wins</span>
+        </button>
+        <button type="button" onclick="selectVibe(this)" class="vibe-btn min-h-[76px] p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant/60 dark:border-dark-outline-variant/60 text-left flex flex-col gap-gutter-xs active:scale-95 transition-transform duration-tap-squish">
+          <div class="flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[18px] text-mint" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">eco</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Chill &amp; Steady</span>
+          </div>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Zero-pressure pacing</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 3D Primary CTA -->
+    <div class="pt-gutter-sm pb-gutter-lg">
+      <a href="../home-dashboard/HomeDashboard.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="btn-3d w-full min-h-[52px] px-6 py-3.5 rounded-full bg-gradient-to-r from-light-primary to-light-secondary text-light-on-primary flex items-center justify-center gap-gutter-sm">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Launch My Study Space</span>
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+      </a>
+    </div>
+
+  </div>
+
+  <script>
+    function selectGrade(btn, showStream) {
+      document.querySelectorAll('.grade-btn').forEach(b => {
+        b.classList.remove('bg-light-primary', 'dark:bg-dark-primary', 'text-light-on-primary', 'dark:text-dark-on-primary', 'shadow-sm');
+        b.classList.add('bg-light-surface-container-low', 'dark:bg-dark-surface-container-high', 'border', 'border-light-outline-variant/60', 'dark:border-dark-outline-variant/60', 'text-light-on-surface', 'dark:text-dark-on-surface');
+      });
+      btn.classList.remove('bg-light-surface-container-low', 'dark:bg-dark-surface-container-high', 'border', 'border-light-outline-variant/60', 'dark:border-dark-outline-variant/60', 'text-light-on-surface', 'dark:text-dark-on-surface');
+      btn.classList.add('bg-light-primary', 'dark:bg-dark-primary', 'text-light-on-primary', 'dark:text-dark-on-primary', 'shadow-sm');
+      const stream = document.getElementById('stream-picker');
+      if (showStream) { stream.removeAttribute('hidden'); } else { stream.setAttribute('hidden', ''); }
+    }
+    function selectStream(btn) {
+      document.querySelectorAll('.stream-btn').forEach(b => {
+        b.classList.remove('bg-light-primary', 'dark:bg-dark-primary', 'text-light-on-primary', 'dark:text-dark-on-primary');
+        b.classList.add('bg-light-surface-container-low', 'dark:bg-dark-surface-container-high', 'text-light-on-surface', 'dark:text-dark-on-surface');
+      });
+      btn.classList.remove('bg-light-surface-container-low', 'dark:bg-dark-surface-container-high', 'text-light-on-surface', 'dark:text-dark-on-surface');
+      btn.classList.add('bg-light-primary', 'dark:bg-dark-primary', 'text-light-on-primary', 'dark:text-dark-on-primary');
+    }
+    function toggleChip(btn) {
+      const isSelected = btn.classList.contains('bg-light-primary');
+      if (isSelected) {
+        btn.classList.remove('bg-light-primary', 'dark:bg-dark-primary', 'text-light-on-primary', 'dark:text-dark-on-primary');
+        btn.classList.add('bg-light-surface-container-low', 'dark:bg-dark-surface-container-high', 'border', 'border-light-outline-variant/60', 'dark:border-dark-outline-variant/60', 'text-light-on-surface', 'dark:text-dark-on-surface');
+      } else {
+        btn.classList.remove('bg-light-surface-container-low', 'dark:bg-dark-surface-container-high', 'border', 'border-light-outline-variant/60', 'dark:border-dark-outline-variant/60', 'text-light-on-surface', 'dark:text-dark-on-surface');
+        btn.classList.add('bg-light-primary', 'dark:bg-dark-primary', 'text-light-on-primary', 'dark:text-dark-on-primary');
+      }
+    }
+    function selectVibe(btn) {
+      document.querySelectorAll('.vibe-btn').forEach(b => {
+        b.classList.remove('bg-light-surface-variant', 'dark:bg-dark-surface-variant', 'border-2', 'border-light-primary', 'dark:border-dark-primary');
+        b.classList.add('bg-light-surface-container-low', 'dark:bg-dark-surface-container-high', 'border', 'border-light-outline-variant/60', 'dark:border-dark-outline-variant/60');
+      });
+      btn.classList.remove('bg-light-surface-container-low', 'dark:bg-dark-surface-container-high', 'border', 'border-light-outline-variant/60', 'dark:border-dark-outline-variant/60');
+      btn.classList.add('bg-light-surface-variant', 'dark:bg-dark-surface-variant', 'border-2', 'border-light-primary', 'dark:border-dark-primary');
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,401 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Vibrant Student Studio Palette — Royal Cobalt, Warm Coral, Emerald Teal, Amber Gold */
+  --color-electric-purple: #4F46E5;
+  --color-hot-pink: #E11D48;
+  --color-sky-blue: #0D9488;
+  --color-mint: #10B981;
+  --color-on-mint: #064E3B;
+  --color-mint-container: #CCFBF1;
+  --color-on-mint-container: #115E59;
+  --color-lime: #F59E0B;
+  --color-on-lime: #1C1917;
+  --color-coral: #F97316;
+  --color-success: #059669;
+  --color-on-success: #FFFFFF;
+  --color-warning: #D97706;
+  --color-on-warning: #FFFFFF;
+  --color-warning-container: #FEF3C7;
+  --color-on-warning-container: #78350F;
+
+  /* Light Mode — Crisp Sunlit Canvas with Vibrant Accents */
+  --color-light-primary: #4F46E5;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #E0E7FF;
+  --color-light-on-primary-container: #312E81;
+  --color-light-secondary: #EA580C;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #FFEDD5;
+  --color-light-on-secondary-container: #9A3412;
+  --color-light-tertiary: #0D9488;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #CCFBF1;
+  --color-light-on-tertiary-container: #115E59;
+  --color-light-error: #E11D48;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFE4E6;
+  --color-light-on-error-container: #9F1239;
+  --color-light-background: #F6F8FC;
+  --color-light-on-background: #111827;
+  --color-light-surface: #F6F8FC;
+  --color-light-surface-dim: #E8ECF4;
+  --color-light-surface-bright: #FFFFFF;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F3F6FB;
+  --color-light-surface-container: #ECEFF6;
+  --color-light-surface-container-high: #E5E9F2;
+  --color-light-surface-container-highest: #DCE2EE;
+  --color-light-on-surface: #111827;
+  --color-light-surface-variant: #E5E9F5;
+  --color-light-on-surface-variant: #4B5565;
+  --color-light-outline: #778399;
+  --color-light-outline-variant: #DCE2EC;
+  --color-light-inverse-surface: #161B26;
+  --color-light-inverse-on-surface: #F6F8FC;
+  --color-light-inverse-primary: #A5B4FC;
+
+  /* Dark Mode — Deep Midnight Slate with Vibrant Accents */
+  --color-dark-primary: #818CF8;
+  --color-dark-on-primary: #0F172A;
+  --color-dark-primary-container: #3730A3;
+  --color-dark-on-primary-container: #E0E7FF;
+  --color-dark-secondary: #FB923C;
+  --color-dark-on-secondary: #1C1917;
+  --color-dark-secondary-container: #7C2D12;
+  --color-dark-on-secondary-container: #FFEDD5;
+  --color-dark-tertiary: #2DD4BF;
+  --color-dark-on-tertiary: #042F2E;
+  --color-dark-tertiary-container: #115E59;
+  --color-dark-on-tertiary-container: #CCFBF1;
+  --color-dark-error: #FDA4AF;
+  --color-dark-on-error: #4C0519;
+  --color-dark-error-container: #881337;
+  --color-dark-on-error-container: #FFE4E6;
+  --color-dark-background: #0E1118;
+  --color-dark-on-background: #F1F5F9;
+  --color-dark-surface: #0E1118;
+  --color-dark-surface-dim: #0A0D13;
+  --color-dark-surface-bright: #242B3A;
+  --color-dark-surface-container-lowest: #0A0D13;
+  --color-dark-surface-container-low: #141824;
+  --color-dark-surface-container: #171C29;
+  --color-dark-surface-container-high: #1E2536;
+  --color-dark-surface-container-highest: #273045;
+  --color-dark-on-surface: #F1F5F9;
+  --color-dark-surface-variant: #252E42;
+  --color-dark-on-surface-variant: #9AA6BC;
+  --color-dark-outline: #64748B;
+  --color-dark-outline-variant: #283247;
+  --color-dark-inverse-surface: #F1F5F9;
+  --color-dark-inverse-on-surface: #111827;
+  --color-dark-inverse-primary: #4F46E5;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 12px;
+  --spacing-gutter-lg: 16px;
+  --spacing-gutter-xl: 24px;
+  --spacing-section: 32px;
+  --spacing-page-margin: 20px;
+
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-headline: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-label: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --text-display-lg: 38px;
+  --text-display-lg--line-height: 44px;
+  --text-display-lg--letter-spacing: -0.025em;
+  --text-display-lg--font-weight: 800;
+
+  --text-display-lg-mobile: 28px;
+  --text-display-lg-mobile--line-height: 34px;
+  --text-display-lg-mobile--letter-spacing: -0.02em;
+  --text-display-lg-mobile--font-weight: 800;
+
+  --text-headline-lg: 30px;
+  --text-headline-lg--line-height: 36px;
+  --text-headline-lg--letter-spacing: -0.02em;
+  --text-headline-lg--font-weight: 700;
+
+  --text-headline-lg-mobile: 22px;
+  --text-headline-lg-mobile--line-height: 28px;
+  --text-headline-lg-mobile--letter-spacing: -0.015em;
+  --text-headline-lg-mobile--font-weight: 700;
+
+  --text-headline-md: 19px;
+  --text-headline-md--line-height: 25px;
+  --text-headline-md--letter-spacing: -0.01em;
+  --text-headline-md--font-weight: 700;
+
+  --text-headline-sm: 16px;
+  --text-headline-sm--line-height: 22px;
+  --text-headline-sm--letter-spacing: -0.005em;
+  --text-headline-sm--font-weight: 700;
+
+  --text-body-lg: 15px;
+  --text-body-lg--line-height: 23px;
+  --text-body-lg--letter-spacing: 0px;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 14px;
+  --text-body-md--line-height: 21px;
+  --text-body-md--letter-spacing: 0px;
+  --text-body-md--font-weight: 400;
+
+  --text-body-sm: 13px;
+  --text-body-sm--line-height: 18px;
+  --text-body-sm--letter-spacing: 0px;
+  --text-body-sm--font-weight: 400;
+
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--letter-spacing: 0px;
+  --text-label-lg--font-weight: 600;
+
+  --text-label-md: 12.5px;
+  --text-label-md--line-height: 17px;
+  --text-label-md--letter-spacing: 0px;
+  --text-label-md--font-weight: 600;
+
+  --text-label-sm: 11.5px;
+  --text-label-sm--line-height: 15px;
+  --text-label-sm--letter-spacing: 0.01em;
+  --text-label-sm--font-weight: 500;
+
+  --text-mono-md: 13.5px;
+  --text-mono-md--line-height: 19px;
+  --text-mono-md--letter-spacing: -0.01em;
+  --text-mono-md--font-weight: 600;
+}
+
+@utility duration-tap-squish {
+  transition-duration: 130ms;
+}
+
+@utility duration-card-enter {
+  transition-duration: 200ms;
+}
+
+@utility ease-tap-squish {
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+html,
+body {
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+  background-color: #F6F8FC;
+  color: #111827;
+}
+
+html.dark,
+html.dark body {
+  background-color: #0E1118;
+  color: #F1F5F9;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Vibrant yet zero-lag static corner wash (no fixed attachment, no animated blur filters) */
+.mitron-ambient-bg {
+  background-color: #F6F8FC;
+  background-image:
+    radial-gradient(ellipse 65% 42% at 8% 0%, rgba(79, 70, 229, 0.09) 0%, transparent 70%),
+    radial-gradient(ellipse 55% 38% at 95% 2%, rgba(13, 148, 136, 0.09) 0%, transparent 70%),
+    radial-gradient(ellipse 45% 30% at 85% 98%, rgba(249, 115, 22, 0.05) 0%, transparent 70%);
+  background-repeat: no-repeat;
+}
+
+.dark .mitron-ambient-bg {
+  background-color: #0E1118;
+  background-image:
+    radial-gradient(ellipse 65% 42% at 8% 0%, rgba(99, 102, 241, 0.16) 0%, transparent 70%),
+    radial-gradient(ellipse 55% 38% at 95% 2%, rgba(20, 184, 166, 0.13) 0%, transparent 70%),
+    radial-gradient(ellipse 45% 30% at 85% 98%, rgba(249, 115, 22, 0.07) 0%, transparent 70%);
+  background-repeat: no-repeat;
+}
+
+/* Crisp static hero & CTA gradients — zero runtime repaint cost */
+.mitron-hero-gradient {
+  background: linear-gradient(135deg, #4338CA 0%, #2563EB 54%, #0D9488 100%);
+  box-shadow: 0 10px 26px -14px rgba(37, 99, 235, 0.52);
+}
+
+.dark .mitron-hero-gradient {
+  background: linear-gradient(135deg, #3730A3 0%, #1D4ED8 54%, #0F766E 100%);
+  box-shadow: 0 12px 28px -14px rgba(15, 118, 110, 0.48);
+}
+
+.mitron-cta-gradient {
+  background: linear-gradient(135deg, #4F46E5 0%, #2563EB 100%);
+  box-shadow: 0 6px 16px -6px rgba(79, 70, 229, 0.48);
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), opacity 140ms ease;
+}
+
+.mitron-cta-gradient:hover {
+  transform: translate3d(0, -1px, 0);
+}
+
+.mitron-cta-gradient:active {
+  transform: scale(0.975);
+}
+
+.mitron-buddy-gradient {
+  background: linear-gradient(135deg, #4F46E5 0%, #0D9488 100%);
+  box-shadow: 0 6px 16px -5px rgba(79, 70, 229, 0.45);
+}
+
+/* Compositor-only smooth card & tile interactions (zero preserve-3d or rotateX lag) */
+.scene-3d {
+  contain: layout style;
+}
+
+.card-3d {
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms ease;
+}
+
+.dark .card-3d {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.24);
+}
+
+.card-3d-hover:hover {
+  transform: translate3d(0, -2px, 0);
+  border-color: rgba(79, 70, 229, 0.38);
+}
+
+.dark .card-3d-hover:hover {
+  border-color: rgba(129, 140, 248, 0.42);
+}
+
+.card-3d-hover:active {
+  transform: scale(0.99);
+}
+
+.btn-3d {
+  transition: transform 130ms cubic-bezier(0.22, 1, 0.36, 1), opacity 130ms ease;
+}
+
+.btn-3d:hover {
+  transform: translate3d(0, -1px, 0);
+}
+
+.btn-3d:active {
+  transform: scale(0.97);
+}
+
+.btn-3d-pink {
+  transition: transform 130ms cubic-bezier(0.22, 1, 0.36, 1), opacity 130ms ease;
+}
+
+.btn-3d-pink:active {
+  transform: scale(0.97);
+}
+
+.tile-3d {
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms ease;
+}
+
+.dark .tile-3d {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+}
+
+.tile-3d:hover {
+  transform: translate3d(0, -2px, 0);
+  border-color: rgba(79, 70, 229, 0.4);
+}
+
+.dark .tile-3d:hover {
+  border-color: rgba(129, 140, 248, 0.42);
+}
+
+.tile-3d:active {
+  transform: scale(0.95);
+}
+
+/* Silky GPU-only screen & staggered section entrance animations */
+@keyframes mitron-screen-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.mitron-screen-enter {
+  animation: mitron-screen-in 190ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes mitron-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.mitron-rise-1 {
+  animation: mitron-rise 220ms cubic-bezier(0.22, 1, 0.36, 1) 0ms both;
+}
+.mitron-rise-2 {
+  animation: mitron-rise 230ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both;
+}
+.mitron-rise-3 {
+  animation: mitron-rise 240ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+}
+.mitron-rise-4 {
+  animation: mitron-rise 250ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-3d,
+  .card-3d-hover:hover,
+  .btn-3d,
+  .btn-3d-pink,
+  .tile-3d,
+  .mitron-cta-gradient,
+  .mitron-screen-enter,
+  .mitron-rise-1,
+  .mitron-rise-2,
+  .mitron-rise-3,
+  .mitron-rise-4 {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Remix Mitron final",
+  "description": "The all in one for School Students\n\n",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
